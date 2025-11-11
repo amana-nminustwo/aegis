@@ -1,7 +1,7 @@
-import 'package:aegis/presentations/screens/HomePage/Home/Assigned_Tasks/Page_Routes/widgets/start_task_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'widgets/start_task_widget.dart';
 import '../../../home_screen.dart';
 
 class AssignedTaskViewPage extends StatelessWidget {
@@ -22,12 +22,6 @@ class AssignedTaskViewPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print("Title: $title");
-    print("Description: $description");
-    print("Assigned By: $assignedby");
-    print("Deadline: $deadline");
-    print("Is Rework: $isRework");
-
     return Scaffold(
       backgroundColor: const Color(0XFFFEFDFE),
       appBar: AppBar(
@@ -61,7 +55,8 @@ class AssignedTaskViewPage extends StatelessWidget {
             children: [
               Text(
                 title.toUpperCase(),
-                style: GoogleFonts.montserrat(
+                style: TextStyle(
+                  fontFamily: 'Wilker',
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
                   color: isRework
@@ -72,8 +67,7 @@ class AssignedTaskViewPage extends StatelessWidget {
               const SizedBox(height: 8),
               if (isRework)
                 Container(
-                  padding:
-                  const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: const BoxDecoration(
                     border: Border(
                       top: BorderSide(color: Color(0XFFFF0000), width: 2),
@@ -84,11 +78,13 @@ class AssignedTaskViewPage extends StatelessWidget {
                   ),
                   child: Text(
                     "REWORK",
-                    style: GoogleFonts.montserrat(
-                      color: Colors.red,
-                      fontWeight: FontWeight.w900,
-                      fontSize: 12,
+                    style: const TextStyle(
+                      fontFamily: 'Wilker',
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
+                      color: Color(0XFFFF0000),
                     ),
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
               const SizedBox(height: 20),
@@ -121,9 +117,10 @@ class AssignedTaskViewPage extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       "DOCUMENTATION",
-                      style: GoogleFonts.montserrat(
-                        color: const Color(0xFFFF5900),
-                        fontWeight: FontWeight.w700,
+                      style: const TextStyle(
+                        fontFamily: 'Wilker',
+                        color: Color(0xFFFF5900),
+                        fontWeight: FontWeight.w500,
                         fontSize: 14,
                       ),
                     ),
@@ -133,8 +130,7 @@ class AssignedTaskViewPage extends StatelessWidget {
               const SizedBox(height: 15),
               Container(
                 width: double.infinity,
-                padding:
-                const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
                 decoration: const BoxDecoration(
                   border: Border(
                     top: BorderSide(color: Colors.black, width: 2),
@@ -145,16 +141,27 @@ class AssignedTaskViewPage extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.person, size: 20, color: Colors.black),
+                    const Icon(Icons.person_2_outlined, size: 20, color: Colors.black),
                     const SizedBox(width: 8),
+                    Text(
+                      'Assigned By - ',
+                      style: GoogleFonts.inter(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black,
+                      ),
+                    ),
                     Expanded(
                       child: Text(
-                        'Assigned By - ${assignedby.isNotEmpty ? assignedby : "Unknown"}',
-                        style: GoogleFonts.inter(
-                          fontWeight: FontWeight.w700,
-                          fontSize: 14,
+                        (assignedby.isNotEmpty ? assignedby : "Unknown").toUpperCase(),
+                        style: const TextStyle(
+                          fontFamily: 'Wilker',
+                          fontWeight: FontWeight.w900,
+                          fontSize: 15,
                           color: Colors.black,
+                          letterSpacing: 1
                         ),
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ],
@@ -163,8 +170,7 @@ class AssignedTaskViewPage extends StatelessWidget {
               const SizedBox(height: 15),
               Container(
                 width: double.infinity,
-                padding:
-                const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
                 decoration: BoxDecoration(
                   color: const Color(0xFFFFD9D9),
                   border: const Border(
@@ -190,18 +196,36 @@ class AssignedTaskViewPage extends StatelessWidget {
                     ),
                     const SizedBox(width: 10),
                     Text(
-                      "Deadline - ${deadline.isNotEmpty ? deadline : "Not specified"}",
+                      'Deadline - ',
                       style: GoogleFonts.inter(
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                         fontSize: 14,
-                        color: Colors.black,
+                        color: const Color(0xFF971C1A), // deep red
+                      ),
+                    ),
+                    Expanded(
+                      child: Text(
+                        deadline.isNotEmpty ? deadline : "Not specified",
+                        style: const TextStyle(
+                          fontFamily: 'Wilker',
+                          fontWeight: FontWeight.w900,
+                          fontSize: 14,
+                          color: Color(0xFF971C1A),
+                        ),
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ],
                 ),
               ),
               const SizedBox(height: 25),
-              StartTask(),
+              StartTask(
+                title: title,
+                description: description,
+                assignedby: assignedby,
+                deadline: deadline,
+                isRework: isRework,
+              ),
             ],
           ),
         ),

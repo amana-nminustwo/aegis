@@ -1,14 +1,30 @@
-import 'package:aegis/presentations/screens/HomePage/Home/Assigned_Tasks/Page_Routes/widgets/assigned_task_detail_page.dart';
-import 'package:aegis/presentations/screens/HomePage/Home/Assigned_Tasks/Page_Routes/widgets/end_task_widget.dart';
+import 'package:aegis/presentations/screens/HomePage/Home/Assigned_Tasks/Page_Routes/widgets/task_submission_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
+import '../../../../../controllers/assigned_task/task_starting_controller.dart';
+import 'widgets/assigned_task_detail_page.dart';
+import 'widgets/end_task_widget.dart';
 
 class TaskStartingPage extends StatelessWidget {
-  const TaskStartingPage({super.key});
+  final String title;
+  final String description;
+  final String assignedby;
+  final String deadline;
+  final bool isRework;
+
+  const TaskStartingPage({
+    super.key,
+    required this.title,
+    required this.description,
+    required this.assignedby,
+    required this.deadline,
+    required this.isRework,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final TaskStartingController controller = Get.put(TaskStartingController());
+
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -21,7 +37,17 @@ class TaskStartingPage extends StatelessWidget {
               Align(
                 alignment: Alignment.topLeft,
                 child: ElevatedButton(
-                  onPressed: () => Get.off(() => const AssignedTaskDetailPage(title: 'Logo Design', description: 'Create a user-friendly logo design for the employee app called Aevora.', assignedby: 'Adharsh', deadline: '20/10/2025', isRework: true,)),
+                  onPressed: () {
+                    Get.off(
+                          () => AssignedTaskDetailPage(
+                        title: title,
+                        description: description,
+                        assignedby: assignedby,
+                        deadline: deadline,
+                        isRework: isRework,
+                      ),
+                    );
+                  },
                   style: ElevatedButton.styleFrom(
                     shape: const CircleBorder(),
                     padding: const EdgeInsets.all(10),
@@ -32,31 +58,39 @@ class TaskStartingPage extends StatelessWidget {
                   child: const Icon(Icons.arrow_back, color: Colors.black),
                 ),
               ),
-
-
               const SizedBox(height: 40),
-
               /// Title
-              Text(
+              const Text(
                 "YOUR TASK WILL START IN",
                 textAlign: TextAlign.center,
-                style: GoogleFonts.montserrat(
+                style: TextStyle(
+                  fontFamily: 'Wilker',
                   fontSize: 20,
                   fontWeight: FontWeight.w900,
                   color: Colors.black,
                 ),
               ),
-
               const SizedBox(height: 5),
-
-              Text(
-                "3",
-                style: GoogleFonts.montserrat(
+              /// Countdown or GO! text
+              Obx(() => controller.showGo.value
+                  ? const Text(
+                "GO!",
+                style: TextStyle(
+                  fontFamily: 'Wilker',
+                  fontSize: 50,
+                  fontWeight: FontWeight.w900,
+                  color: Colors.green,
+                ),
+              )
+                  : Text(
+                "${controller.countdown.value}",
+                style: const TextStyle(
+                  fontFamily: 'Wilker',
                   fontSize: 50,
                   fontWeight: FontWeight.w900,
                   color: Colors.black,
                 ),
-              ),
+              )),
               Container(
                 width: 80,
                 height: 80,
@@ -69,56 +103,69 @@ class TaskStartingPage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 5),
-
               /// Timer Box
-          Stack(
-            clipBehavior: Clip.none, // allow overflow
-            children: [
-              // Main bordered container
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 40),
-                decoration: BoxDecoration(
-                  border: const Border(
-                    top: BorderSide(color: Colors.black, width: 2),
-                    left: BorderSide(color: Colors.black, width: 2),
-                    right: BorderSide(color: Colors.black, width: 4),
-                    bottom: BorderSide(color: Colors.black, width: 4),
-                  ),
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                child: Center(
-                  child: Text(
-                    "00:00:00",
-                    style: GoogleFonts.montserrat(
-                      fontSize: 45,
-                      color: Colors.black,
-                      fontWeight: FontWeight.w900,
+              Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(vertical: 40),
+                    decoration: BoxDecoration(
+                      border: const Border(
+                        top: BorderSide(color: Colors.black, width: 2),
+                        left: BorderSide(color: Colors.black, width: 2),
+                        right: BorderSide(color: Colors.black, width: 4),
+                        bottom: BorderSide(color: Colors.black, width: 4),
+                      ),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Center(
+                      child: Obx(() => Text(
+                        controller.isCountdownComplete.value
+                            ? controller.timerText.value
+                            : "00:00:00",
+                        style: const TextStyle(
+                          fontFamily: 'Wilker',
+                          fontSize: 45,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.black,
+                        ),
+                      )),
                     ),
                   ),
-                ),
-              ),
-
-              // Positioned image (half inside, half outside)
-              Positioned(
-                top: -36, // move half of image outside
-                left: 20, // not exactly in corner
-                child: Container(
-                  width: 60,
-                  height: 60,
-                  decoration: const BoxDecoration(
-                    image: DecorationImage(
-                      image: AssetImage('assets/images/twinkle.png'),
-                      fit: BoxFit.contain,
+                  Positioned(
+                    top: -36,
+                    left: 20,
+                    child: Container(
+                      width: 60,
+                      height: 60,
+                      decoration: const BoxDecoration(
+                        image: DecorationImage(
+                          image: AssetImage('assets/images/twinkle.png'),
+                          fit: BoxFit.contain,
+                        ),
+                      ),
                     ),
                   ),
-                ),
+                ],
               ),
-            ],
-          ),
-
-              SizedBox(height: 50,),
-             EndTaskWidget()
+              const SizedBox(height: 50),
+              /// End Task Button
+              EndTaskWidget(
+                onPressed: () {
+                  final formattedTime = controller.getFormattedTime();
+                  Get.to(
+                        () => TaskSubmissionPage(
+                      title: title,
+                      description: description,
+                      assignedby: assignedby,
+                      deadline: deadline,
+                      isRework: isRework,
+                      elapsedTime: formattedTime,
+                    ),
+                  );
+                },
+              ),
             ],
           ),
         ),

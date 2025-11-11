@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class LoginButton extends StatelessWidget {
   final VoidCallback onPressed;
@@ -20,9 +19,10 @@ class LoginButton extends StatelessWidget {
           ),
           elevation: 0,
         ),
-        child: Text(
+        child: const Text(
           'LOGIN',
-          style: GoogleFonts.montserrat(
+          style: TextStyle(
+            fontFamily: 'Wilker',
             fontSize: 18,
             fontWeight: FontWeight.w900,
             color: Colors.white,

@@ -1,7 +1,9 @@
+import 'package:aegis/presentations/screens/HomePage/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../home.dart';
+import '../task_starting_page.dart';
 
 class AssignedTaskDetailPage extends StatelessWidget {
   final String title;
@@ -28,7 +30,7 @@ class AssignedTaskDetailPage extends StatelessWidget {
         backgroundColor: Colors.white,
         elevation: 0,
         title: ElevatedButton(
-          onPressed: () => Get.off(() => const Home()),
+          onPressed: () => Get.off(() => HomeScreen()),
           style: ElevatedButton.styleFrom(
             shape: const CircleBorder(),
             padding: const EdgeInsets.all(10),
@@ -48,7 +50,8 @@ class AssignedTaskDetailPage extends StatelessWidget {
               /// Title
               Text(
                 title.toUpperCase(),
-                style: GoogleFonts.montserrat(
+                style: TextStyle(
+                  fontFamily: 'Wilker',
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
                   color: isRework
@@ -59,7 +62,10 @@ class AssignedTaskDetailPage extends StatelessWidget {
               const SizedBox(height: 8),
               if (isRework)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
                   decoration: const BoxDecoration(
                     border: Border(
                       top: BorderSide(color: Color(0XFFFF0000), width: 2),
@@ -70,40 +76,65 @@ class AssignedTaskDetailPage extends StatelessWidget {
                   ),
                   child: Text(
                     "REWORK",
-                    style: GoogleFonts.montserrat(
+                    style: const TextStyle(
+                      fontFamily: 'Wilker',
                       color: Colors.red,
                       fontWeight: FontWeight.w900,
-                      fontSize: 12,
+                      fontSize: 14,
                     ),
                   ),
                 ),
               const SizedBox(height: 20),
-              /// Timer Row
+
+              /// Timer Row (Simulated - you can connect to actual timer)
               Row(
                 children: [
                   const Icon(Icons.play_circle, size: 30, color: Colors.black),
                   const SizedBox(width: 10),
                   Text(
                     "05:10:32",
-                    style: GoogleFonts.montserrat(
+                    style: const TextStyle(
+                      fontFamily: 'Wilker',
                       fontSize: 20,
                       fontWeight: FontWeight.w800,
                       color: Colors.black,
                     ),
                   ),
                   const Spacer(),
-                  Container(
-                    width: 36,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Colors.black, width: 2),
-                      borderRadius: BorderRadius.circular(6),
+                  GestureDetector(
+                    onTap: () {
+                      Get.to(
+                        () => TaskStartingPage(
+                          title: title,
+                          description: description,
+                          assignedby: assignedby,
+                          deadline: deadline,
+                          isRework: isRework,
+                        ),
+                        transition: Transition.fadeIn,
+                        duration: const Duration(milliseconds: 400),
+                      );
+                    },
+                    child: Container(
+                      width: 36,
+                      height: 36,
+                      decoration: BoxDecoration(
+                        border: Border.all(color: Colors.black, width: 2),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: const Center(
+                        child: Icon(
+                          Icons.arrow_forward,
+                          color: Colors.black,
+                          size: 22,
+                        ),
+                      ),
                     ),
-                    child: const Icon(Icons.arrow_forward, color: Colors.black),
                   ),
                 ],
               ),
               const SizedBox(height: 20),
+
               /// Description
               Text(
                 description,
@@ -115,6 +146,7 @@ class AssignedTaskDetailPage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 20),
+
               /// Documentation box
               Container(
                 width: double.infinity,
@@ -130,13 +162,17 @@ class AssignedTaskDetailPage extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.description,
-                        size: 40, color: Color(0xFFFF5900)),
+                    const Icon(
+                      Icons.description,
+                      size: 40,
+                      color: Color(0xFFFF5900),
+                    ),
                     const SizedBox(height: 8),
                     Text(
                       "DOCUMENTATION",
-                      style: GoogleFonts.montserrat(
-                        color: const Color(0xFFFF5900),
+                      style: const TextStyle(
+                        fontFamily: 'Wilker',
+                        color: Color(0xFFFF5900),
                         fontWeight: FontWeight.w700,
                         fontSize: 14,
                       ),
@@ -145,10 +181,14 @@ class AssignedTaskDetailPage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 15),
+
               /// Assigned By
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 12,
+                  horizontal: 10,
+                ),
                 decoration: const BoxDecoration(
                   border: Border(
                     top: BorderSide(color: Colors.black, width: 2),
@@ -159,26 +199,40 @@ class AssignedTaskDetailPage extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.person, size: 20, color: Colors.black),
+                    const Icon(Icons.person_2_outlined, size: 20, color: Colors.black),
                     const SizedBox(width: 8),
+                    Text(
+                      'Assigned By - ',
+                      style: GoogleFonts.inter(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 14,
+                        color: Colors.black,
+                      ),
+                    ),
                     Expanded(
                       child: Text(
-                        'Assigned By - ${assignedby.isNotEmpty ? assignedby : "Unknown"}',
-                        style: GoogleFonts.inter(
-                          fontWeight: FontWeight.w700,
+                        (assignedby.isNotEmpty ? assignedby : "Unknown").toUpperCase(),
+                        style: const TextStyle(
+                          fontFamily: 'Wilker',
+                          fontWeight: FontWeight.w900,
                           fontSize: 14,
                           color: Colors.black,
                         ),
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ],
                 ),
               ),
               const SizedBox(height: 15),
+
               /// Deadline
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 12,
+                  horizontal: 10,
+                ),
                 decoration: BoxDecoration(
                   color: const Color(0xFFFFD9D9),
                   border: const Border(
@@ -191,14 +245,30 @@ class AssignedTaskDetailPage extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.access_time, size: 20, color: Color(0XFFD23E3E)),
+                    const Icon(
+                      Icons.access_time,
+                      size: 20,
+                      color: Color(0XFFD23E3E),
+                    ),
                     const SizedBox(width: 10),
                     Text(
-                      "Deadline - ${deadline.isNotEmpty ? deadline : "Not specified"}",
+                      'Deadline - ',
                       style: GoogleFonts.inter(
                         fontWeight: FontWeight.w700,
                         fontSize: 14,
-                        color: Colors.black,
+                        color: const Color(0xFF971C1A),
+                      ),
+                    ),
+                    Expanded(
+                      child: Text(
+                        deadline.isNotEmpty ? deadline : "Not specified",
+                        style: const TextStyle(
+                          fontFamily: 'Wilker',
+                          fontWeight: FontWeight.w900,
+                          fontSize: 14,
+                          color: Color(0xFF971C1A),
+                        ),
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ],

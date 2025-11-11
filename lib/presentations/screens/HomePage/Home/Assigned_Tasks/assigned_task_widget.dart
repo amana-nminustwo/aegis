@@ -7,6 +7,7 @@ class AssignedTaskWidget extends StatelessWidget {
   final String title;
   final String desc;
   final String date;
+  final String assignedBy;
   final bool showRework;
 
   const AssignedTaskWidget({
@@ -14,6 +15,7 @@ class AssignedTaskWidget extends StatelessWidget {
     required this.title,
     required this.desc,
     required this.date,
+    required this.assignedBy,
     this.showRework = false,
   });
 
@@ -27,7 +29,7 @@ class AssignedTaskWidget extends StatelessWidget {
             description: desc.isNotEmpty ? desc : "No Description",
             deadline: date.isNotEmpty ? date : "No Deadline",
             isRework: showRework,
-            assignedby: 'ADARSH',
+            assignedby: assignedBy.isNotEmpty ? assignedBy : 'Unknown',
           ),
         );
       },
@@ -46,7 +48,6 @@ class AssignedTaskWidget extends StatelessWidget {
         ),
         child: Stack(
           children: [
-            /// Top-right arrow icon
             const Positioned(
               right: -5,
               top: -5,
@@ -56,15 +57,14 @@ class AssignedTaskWidget extends StatelessWidget {
                 color: Colors.black,
               ),
             ),
-            /// Main content
             Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                /// Title with color based on rework status
                 Text(
                   title.isNotEmpty ? title : "No Title",
-                  style: GoogleFonts.montserrat(
+                  style: TextStyle(
+                    fontFamily: 'Wilker',
                     fontWeight: FontWeight.w900,
                     fontSize: 16,
                     color: showRework
@@ -75,7 +75,6 @@ class AssignedTaskWidget extends StatelessWidget {
                   overflow: TextOverflow.visible,
                 ),
                 const SizedBox(height: 6),
-                /// Description
                 Text(
                   desc.isNotEmpty ? desc : "No Description",
                   maxLines: 2,
@@ -88,7 +87,6 @@ class AssignedTaskWidget extends StatelessWidget {
                   softWrap: true,
                 ),
                 const SizedBox(height: 10),
-                /// Deadline + optional rework tag
                 Row(
                   children: [
                     Expanded(
@@ -104,7 +102,6 @@ class AssignedTaskWidget extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    /// Rework tag
                     if (showRework)
                       SizedBox(
                         height: 30,
@@ -127,10 +124,11 @@ class AssignedTaskWidget extends StatelessWidget {
                           child: Center(
                             child: Text(
                               "REWORK",
-                              style: GoogleFonts.poppins(
+                              style: const TextStyle(
+                                fontFamily: 'Wilker',
                                 fontWeight: FontWeight.w700,
                                 fontSize: 13,
-                                color: const Color(0XFFFF0000),
+                                color: Color(0XFFFF0000),
                               ),
                               overflow: TextOverflow.ellipsis,
                             ),

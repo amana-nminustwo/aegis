@@ -21,100 +21,108 @@ class LoginScreen extends StatelessWidget {
     );
 
     return Scaffold(
-      backgroundColor: Colors.white,
       resizeToAvoidBottomInset: false,
-      body: SafeArea(
-        child: Column(
-          children: [
-            // Background and title
-            Container(
-              width: double.infinity,
-              height: 300,
-              decoration: const BoxDecoration(
-                image: DecorationImage(
-                  image: AssetImage('assets/images/gradient.png'),
-                  fit: BoxFit.cover,
-                ),
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Text(
-                    'LOGIN',
-                    style: GoogleFonts.montserrat(
-                      fontSize: 36,
-                      fontWeight: FontWeight.w900,
-                      color: Colors.black,
-                      // letterSpacing: 2,
-                    ),
-                  ),
-                  SizedBox(height: 60),
-                ],
-              ),
+      body: Stack(
+        children: [
+          /// 🌄 Background Image
+          Positioned.fill(
+            child: Image.asset(
+              'assets/images/login.png',
+              fit: BoxFit.cover,
             ),
+          ),
 
-            // Login form
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0),
-              child: Column(
-                children: [
-                  const SizedBox(height: 20),
-                  EmailTextField(controller: emailController),
-                  const SizedBox(height: 20),
-                  PasswordTextField(controller: passwordController),
-                  const SizedBox(height: 10),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          /// 🧱 Foreground content
+          SafeArea(
+            child: Column(
+              children: [
+                // Title section
+                Container(
+                  width: double.infinity,
+                  height: 300,
+                  decoration: const BoxDecoration(
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
                     children: [
+                      const Text(
+                        'LOGIN',
+                        style: TextStyle(
+                          fontFamily: 'Wilker',
+                          fontSize: 36,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.black,
+                        ),
+                      ),
+                      const SizedBox(height: 60),
+                    ],
+                  ),
+                ),
+
+                // Login form
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 20),
+                      EmailTextField(controller: emailController),
+                      const SizedBox(height: 20),
+                      PasswordTextField(controller: passwordController),
+                      const SizedBox(height: 10),
                       Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          SizedBox(
-                            width: 28,
-                            height: 28,
-                            child: Checkbox(
-                              value: false,
-                              onChanged: (value) {},
-                              side: const BorderSide(
-                                color: Colors.black,
-                                width: 2,
+                          Row(
+                            children: [
+                              SizedBox(
+                                width: 28,
+                                height: 28,
+                                child: Checkbox(
+                                  value: false,
+                                  onChanged: (value) {},
+                                  side: const BorderSide(
+                                    color: Colors.black,
+                                    width: 2,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(2),
+                                  ),
+                                ),
                               ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(2),
+                              const SizedBox(width: 2),
+                              Text(
+                                'Remember me',
+                                style: GoogleFonts.inter(
+                                  fontSize: 15,
+                                  color: Colors.black,
+                                ),
                               ),
-                            ),
+                            ],
                           ),
-                          const SizedBox(width: 2),
                           Text(
-                            'Remember me',
+                            'Forgot Password?',
                             style: GoogleFonts.inter(
                               fontSize: 15,
-                              color: Colors.black,
+                              color: Colors.grey[600],
                             ),
                           ),
                         ],
                       ),
-                      Text(
-                        'Forgot Password?',
-                        style: GoogleFonts.inter(
-                          fontSize: 15,
-                          color: Colors.grey[600],
-                        ),
+                      const SizedBox(height: 35),
+                      LoginButton(
+                        onPressed: () {
+                          debugPrint('Email: ${emailController.text}');
+                          debugPrint('Password: ${passwordController.text}');
+                        },
                       ),
+                      const SizedBox(height: 20),
                     ],
                   ),
-                  const SizedBox(height: 35),
-                  LoginButton(
-                    onPressed: () {
-                      debugPrint('Email: ${emailController.text}');
-                      debugPrint('Password: ${passwordController.text}');
-                    },
-                  ),
-                  const SizedBox(height: 20),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

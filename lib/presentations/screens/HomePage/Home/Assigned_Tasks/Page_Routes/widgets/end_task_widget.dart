@@ -1,28 +1,39 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class EndTaskWidget extends StatelessWidget {
-  const EndTaskWidget({super.key});
+  final VoidCallback onPressed;
+
+  const EndTaskWidget({
+    super.key,
+    required this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: 56,
-      child: ElevatedButton(
-        onPressed: () {},
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.black,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(6),
+    return GestureDetector(
+      onTap: onPressed,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        decoration: BoxDecoration(
+          color: Colors.black, // Black background
+          borderRadius: BorderRadius.circular(2),
+          border: const Border(
+            top: BorderSide(color: Colors.white, width: 2),
+            left: BorderSide(color: Colors.white, width: 2),
+            right: BorderSide(color: Colors.white, width: 4),
+            bottom: BorderSide(color: Colors.white, width: 4),
           ),
         ),
-        child: Text(
-          "END TASK",
-          style: GoogleFonts.montserrat(
-            fontSize: 18,
-            color: Colors.white,
-            fontWeight: FontWeight.w900
+        child: Center(
+          child: const Text(
+            "END TASK",
+            style: TextStyle(
+              fontFamily: 'Wilker',
+              fontSize: 18,
+              fontWeight: FontWeight.w900,
+              color: Colors.white, // White text
+            ),
           ),
         ),
       ),

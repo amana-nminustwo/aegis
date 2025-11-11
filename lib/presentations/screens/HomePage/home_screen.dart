@@ -24,7 +24,7 @@ class HomeScreen extends StatelessWidget {
     );
 
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: Color(0XFFFEFDFE),
       body: SafeArea(
         child: Obx(() {
           return IndexedStack(
@@ -38,9 +38,10 @@ class HomeScreen extends StatelessWidget {
           );
         }),
       ),
-      bottomNavigationBar: const SafeArea(
-        child: CustomBottomNav(),
-      ),
+      bottomNavigationBar: const CustomBottomNav(),
+      // bottomNavigationBar: const SafeArea(
+      //   child: CustomBottomNav(),
+      // ),
     );
   }
 }
